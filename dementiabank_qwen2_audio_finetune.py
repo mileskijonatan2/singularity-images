@@ -27,7 +27,7 @@ os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
 debug = False
 
 class AudioDataCollator:
-    def __init__(self, processor, task_prompt: str, max_length: int = None, audio_path='/content/data/DementiaBank/audio/{}/cookie/raw/{}.mp3'):
+    def __init__(self, processor, task_prompt: str, max_length: int = None, audio_path='/workspace/data/DementiaBank/audio/{}/cookie/raw/{}.mp3'):
         self.processor = processor
         self.task_prompt = task_prompt
         self.max_length = max_length or processor.feature_extractor.n_samples
@@ -339,8 +339,10 @@ if __name__ == "__main__":
     # Audios download
     download_audios()
 
-    audio_path = "/workspace/cleaned-sentence-level-json.json" # configure later if needed
-    train_dataset, eval_dataset, test_dataset = read_datasets(audio_path)
+    data_path = "/workspace/cleaned-sentence-level-json.json" # configure later if needed
+    train_dataset, eval_dataset, test_dataset = read_datasets(data_path)
+
+    audio_path = '/workspace/data/DementiaBank/audio/{}/cookie/raw/{}.mp3'
 
     model_id = "Qwen/Qwen2-Audio-7B-Instruct"
     torch_dtype = torch.bfloat16
